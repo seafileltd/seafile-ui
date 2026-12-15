@@ -1,25 +1,207 @@
 .alert {
-	font-size: $font-size-base;
+  --#{$prefix}alert-padding-x: 16px;
+  --#{$prefix}alert-padding-y: 8px;
+  --#{$prefix}alert-border-radius: 4px;
+  font-size: $font-size-base;
+  line-height: 22px;
+  overflow-wrap: break-word;
+}
+
+.alert-danger {
+  --#{$prefix}alert-color: #c31a1a;
+  --#{$prefix}alert-bg: rgba(244, 32, 32, .03);
+  --#{$prefix}alert-border-color: rgba(244, 32, 32, .2);
+
+  .alert-link {
+    color: var(--#{$prefix}alert-color);
+  }
+}
+
+.alert-success {
+  --#{$prefix}alert-color: #006543;
+  --#{$prefix}alert-bg: rgba(0, 166, 110, .03);
+  --#{$prefix}alert-border-color: rgba(0, 166, 110, .2);
+
+  .alert-link {
+    color: var(--#{$prefix}alert-color);
+  }
+}
+
+.alert-warning {
+  --#{$prefix}alert-color: #7f5200;
+  --#{$prefix}alert-bg: rgba(228, 147, 0, .03);
+  --#{$prefix}alert-border-color: rgba(228, 147, 0, .2);
+
+  .alert-link {
+    color: var(--#{$prefix}alert-color);
+  }
+}
+
+.alert-info {
+  --#{$prefix}alert-color: #224988;
+  --#{$prefix}alert-bg: rgba(62, 132, 247, .03);
+  --#{$prefix}alert-border-color: rgba(62, 132, 247, .2);
+
+  .alert-link {
+    color: var(--#{$prefix}alert-color);
+  }
+}
+
+.alert-tonal {
+  --#{$prefix}alert-color: var(--#{$prefix}body-color);
+  --#{$prefix}alert-border-color: transparent;
+  --#{$prefix}alert-border: 0;
+  --#{$prefix}alert-border-radius: 0;
+  font-weight: 500;
+  padding-left: 38px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 16px;
+    width: 14px;
+    height: 22px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 14px 14px;
+  }
+
+  &.alert-danger {
+    --#{$prefix}alert-bg: rgba(244, 32, 32, .08);
+
+    &::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath fill='%23f42020' d='M512 32c87.584 0 168.16 21.024 241.76 63.04a467.136 467.136 0 0 1 175.168 175.2C970.976 343.84 992 424.416 992 512s-21.024 168.16-63.04 241.76a467.136 467.136 0 0 1-175.2 175.168C680.16 970.976 599.584 992 512 992s-168.16-21.024-241.76-63.04a467.136 467.136 0 0 1-175.168-175.2C53.024 680.16 32 599.584 32 512s21.024-168.16 63.04-241.76a467.136 467.136 0 0 1 175.2-175.168C343.84 53.024 424.416 32 512 32zm80.576 781.312V694.176c0-7.008-3.52-10.496-7.008-14.016-3.52-3.488-7.008-7.008-14.016-7.008H452.48c-7.04 0-10.528 3.52-14.016 7.04-3.52 3.488-7.04 10.496-7.04 13.984v119.136c0 7.008 3.52 10.528 7.04 14.016 3.52 3.52 10.496 7.008 14.016 7.008h119.104c7.04 0 10.528-3.52 14.016-7.008 3.52-3.52 7.04-10.496 7.04-14.016zm-3.52-217.216l10.56-388.928c0-3.488-3.52-7.008-7.04-10.496-3.52-3.52-10.496-3.52-14.016-3.52h-136.64c-7.008 0-10.496 0-14.016 3.52-3.52 3.52-7.008 7.008-7.008 10.496l10.528 388.928c0 3.52 3.52 7.008 7.008 10.496 3.52 3.52 10.496 3.52 14.016 3.52h115.616c7.008 0 10.496 0 14.016-3.52 7.008-3.52 7.008-7.008 7.008-10.496z'/%3E%3C/svg%3E");
+    }
+  }
+
+  &.alert-success {
+    --#{$prefix}alert-bg: rgba(0, 166, 110, .08);
+
+    &::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath fill='%2300a66e' d='M992 512c0 266.336-213.664 480-480 480S32 778.336 32 512 245.664 32 512 32s480 213.664 480 480z m-535.744 253.92l356.16-356.128a29.92 29.92 0 0 0 0-43.328l-43.392-43.36a29.92 29.92 0 0 0-43.36 0l-291.072 291.104-136.256-136.288a29.92 29.92 0 0 0-43.36 0L211.616 521.28a29.92 29.92 0 0 0 0 43.36l201.28 201.28a29.92 29.92 0 0 0 43.36 0z'/%3E%3C/svg%3E");
+    }
+  }
+
+  &.alert-warning {
+    --#{$prefix}alert-bg: rgba(228, 147, 0, .08);
+
+    &::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath fill='%23e49300' d='M579.168 800v-102.016c0-5.984-3.008-8.96-6.016-12-3.008-2.976-5.984-5.984-12-5.984H459.2c-6.016 0-9.024 3.008-12 6.016-3.008 2.976-6.016 8.96-6.016 12V800c0 6.016 3.008 8.992 6.016 12 2.976 3.008 5.984 6.016 12 6.016h101.984c6.016 0 8.992-3.008 12-6.016 3.008-3.008 6.016-8.992 6.016-12zm-3.008-200.992l8.992-246.016c0-3.008-3.008-8.992-5.984-8.992-6.016-3.008-9.024-6.016-12-6.016h-117.024c-2.976 0-8.96 3.008-12 6.016-2.976 3.008-5.984 6.016-5.984 12l8.992 246.016c0 2.976 3.008 5.984 6.016 8.96 2.976 3.04 8.96 3.04 12 3.04h98.976c6.016 0 9.024 0 12-3.008 3.008-3.008 6.016-9.024 6.016-12zm-6.016-501.024l411.008 753.024c12 24 12 44.992 0 65.984a91.296 91.296 0 0 1-24 24c-12 6.016-20.992 9.024-32.992 9.024H99.168c-12 0-24-3.008-33.024-9.024a91.296 91.296 0 0 1-24-24c-12-24-14.976-44.992 0-65.984l408-753.024c6.016-11.968 15.04-20.992 24-26.976 12-6.016 24-8.992 36-8.992s24 2.976 36 8.96c12 6.016 18.016 15.04 24 27.04z'/%3E%3C/svg%3E");
+    }
+  }
+
+  &.alert-info {
+    --#{$prefix}alert-bg: rgba(62, 132, 247, .08);
+
+    &::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath fill='%233e84f7' fill-rule='evenodd' clip-rule='evenodd' d='M512 32C246.903 32 32 246.903 32 512C32 777.097 246.903 992 512 992C777.097 992 992 777.097 992 512C992 246.903 777.097 32 512 32ZM512 240C476.654 240 448 268.654 448 304C448 339.346 476.654 368 512 368C547.346 368 576 339.346 576 304C576 268.654 547.346 240 512 240ZM464 432C455.163 432 448 439.163 448 448V768C448 776.837 455.163 784 464 784H560C568.837 784 576 776.837 576 768V448C576 439.163 568.837 432 560 432H464Z'/%3E%3C/svg%3E");
+    }
+  }
+
+  .alert-link {
+    color: var(--#{$prefix}alert-color);
+  }
+}
+
+@if $enable-dark-mode {
+  @include color-mode(dark) {
+    .alert-danger {
+      --#{$prefix}alert-color: #f42020;
+      --#{$prefix}alert-bg: rgba(244, 32, 32, .08);
+      --#{$prefix}alert-border-color: rgba(244, 32, 32, .2);
+    }
+
+    .alert-success {
+      --#{$prefix}alert-color: #00a66e;
+      --#{$prefix}alert-bg: rgba(0, 166, 110, .08);
+      --#{$prefix}alert-border-color: rgba(0, 166, 110, .2);
+    }
+
+    .alert-warning {
+      --#{$prefix}alert-color: #e49300;
+      --#{$prefix}alert-bg: rgba(228, 147, 0, .08);
+      --#{$prefix}alert-border-color: rgba(228, 147, 0, .2);
+    }
+
+    .alert-info {
+      --#{$prefix}alert-color: #3e84f7;
+      --#{$prefix}alert-bg: rgba(62, 132, 247, .08);
+      --#{$prefix}alert-border-color: rgba(62, 132, 247, .2);
+    }
+
+    .alert-tonal {
+      --#{$prefix}alert-color: var(--#{$prefix}body-color);
+
+      &.alert-danger {
+        --#{$prefix}alert-bg: rgba(244, 32, 32, .2);
+      }
+
+      &.alert-success {
+        --#{$prefix}alert-bg: rgba(0, 166, 110, .2);
+      }
+
+      &.alert-warning {
+        --#{$prefix}alert-bg: rgba(228, 147, 0, .2);
+      }
+
+      &.alert-info {
+        --#{$prefix}alert-bg: rgba(62, 132, 247, .2);
+      }
+    }
+  }
+}
+
+.alert-dismissible {
+  padding-right: 56px;
+
+  .btn-close {
+    position: absolute;
+    top: 8px;
+    right: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 22px;
+    padding: 0;
+    background: transparent;
+    opacity: 1;
+
+    &::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      background-color: var(--#{$prefix}icon-color);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M29.0532 5.05566L18.1167 15.998L29.061 26.9434L26.939 29.0645L15.9956 18.1211L5.06104 29.0635L2.93896 26.9434L13.8745 16L2.93896 5.06445L5.06104 2.94238L15.9956 13.8779L26.9321 2.93555L29.0532 5.05566Z'/%3E%3C/svg%3E") no-repeat center / 16px 16px;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M29.0532 5.05566L18.1167 15.998L29.061 26.9434L26.939 29.0645L15.9956 18.1211L5.06104 29.0635L2.93896 26.9434L13.8745 16L2.93896 5.06445L5.06104 2.94238L15.9956 13.8779L26.9321 2.93555L29.0532 5.05566Z'/%3E%3C/svg%3E") no-repeat center / 16px 16px;
+    }
+
+    &:hover::before {
+      background-color: var(--#{$prefix}body-color);
+    }
+  }
 }
 
 .alert-icon {
-	padding-left: 3rem;
+  padding-left: 3rem;
 
-	>i {
-		color: inherit !important;
-		font-size: 1rem;
-		position: absolute;
-		top: 1rem;
-		left: 1rem;
-	}
+  >i {
+    color: inherit !important;
+    font-size: 1rem;
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+  }
 }
 
 .alert-avatar {
-	padding-left: 3.75rem;
+  padding-left: 3.75rem;
 
-	.avatar {
-		position: absolute;
-		top: .5rem;
-		left: .75rem;
-	}
+  .avatar {
+    position: absolute;
+    top: .5rem;
+    left: .75rem;
+  }
 }
