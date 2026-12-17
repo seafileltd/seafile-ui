@@ -6,6 +6,11 @@
   --#{$prefix}body-secondary-bg: #{$body-secondary-bg};
   --#{$prefix}emphasis-color: #{$emphasis-color};
 
+  --#{$prefix}success-text-emphasis: #{$success-text-emphasis};
+  --#{$prefix}info-text-emphasis: #{$info-text-emphasis};
+  --#{$prefix}warning-text-emphasis: #{$warning-text-emphasis};
+  --#{$prefix}danger-text-emphasis: #{$danger-text-emphasis};
+
   --#{$prefix}border-color: #{$border-color};
   --#{$prefix}border-secondary-color: #{$border-secondary-color};
   --#{$prefix}border-tertiary-color: #{$border-tertiary-color};
@@ -137,6 +142,11 @@
     --#{$prefix}body-bg: #{$body-bg-dark};
     --#{$prefix}body-secondary-bg: #{$body-secondary-bg-dark};
     --#{$prefix}emphasis-color: #{$emphasis-color-dark};
+
+    --#{$prefix}success-text-emphasis: #{$success-text-emphasis-dark};
+    --#{$prefix}info-text-emphasis: #{$info-text-emphasis-dark};
+    --#{$prefix}warning-text-emphasis: #{$warning-text-emphasis-dark};
+    --#{$prefix}danger-text-emphasis: #{$danger-text-emphasis-dark};
 
     --#{$prefix}border-color: #{$border-color-dark};
     --#{$prefix}border-secondary-color: #{$border-secondary-color-dark};
